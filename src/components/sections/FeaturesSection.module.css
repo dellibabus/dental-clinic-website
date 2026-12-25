@@ -1,0 +1,89 @@
+.panel {
+  --divider: color-mix(in srgb, var(--color-primary-dark) 14%, transparent);
+  display: grid;
+  container-type: inline-size;
+  padding-inline: 1.125rem;
+}
+
+.panel li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  padding-block: 1.25rem;
+}
+
+.panel li + li {
+  border-top: 1px solid var(--divider);
+}
+
+.panel span {
+  grid-row: span 2;
+  width: clamp(3rem, 5.65cqw, 4.25rem);
+  aspect-ratio: 1;
+  align-self: center;
+}
+
+.panel svg {
+  width: 54%;
+  height: auto;
+}
+
+.panel h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.panel p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+@media (width >= 48rem) {
+  .panel {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    padding-inline: 0;
+    text-align: center;
+  }
+
+  .panel li {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    position: relative;
+    padding: 2.1cqw 1cqw 2.5cqw;
+    gap: 0;
+  }
+
+  .panel li + li { border: 0; }
+
+  .panel li + li::before {
+    content: "";
+    position: absolute;
+    inset: 17% auto 15% 0;
+    width: 1px;
+    background: var(--divider);
+  }
+
+  .panel span { grid-row: auto; }
+
+  .panel h3 {
+    align-self: center;
+    margin-block: 1.15cqw 0.55cqw;
+    font-size: max(0.875rem, 1.3cqw);
+  }
+
+  .panel p {
+    max-width: 12em;
+    font-size: max(0.8125rem, 1.17cqw);
+    line-height: 1.68;
+    text-wrap: balance;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .panel span { transition: transform 180ms ease-out; }
+  .panel li:hover span { transform: translateY(-3px); }
+}

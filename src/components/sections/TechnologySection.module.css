@@ -1,0 +1,156 @@
+.layout {
+  display: grid;
+  grid-template-columns: 44.6% 1fr;
+  align-items: center;
+  column-gap: 6%;
+  padding-block: 3%;
+  padding-left: 8.1%;
+  container-type: inline-size;
+  color: var(--color-text);
+}
+
+.artwork {
+  position: relative;
+  container-type: inline-size;
+}
+
+.artwork::before {
+  content: "";
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+  left: -29%;
+  top: 52%;
+  border-radius: 50%;
+  background: radial-gradient(var(--color-primary-dark) 0.28cqw, transparent 0.38cqw)
+    center / 2.8cqw 2.8cqw;
+  opacity: 0.65;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 260 / 207;
+  border-radius: 3.6% / 4.5%;
+}
+
+/* Show the 260 x 207 treatment room at (102, 512) in the original artwork. */
+.photo img {
+  position: absolute;
+  width: calc(100% * 736 / 260);
+  max-width: none;
+  height: auto;
+  left: calc(-100% * 102 / 260);
+  top: calc(-100% * 512 / 207);
+}
+
+.badge {
+  position: absolute;
+  top: 54.2%;
+  left: -5%;
+  translate: -50% -50%;
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  color: var(--color-background);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.8cqw;
+  text-align: center;
+  font-size: 3cqw;
+  line-height: 1.55;
+  font-weight: 550;
+}
+
+.badge svg { width: 11cqw; }
+
+.content {
+  font-size: max(0.875rem, 1.32cqw);
+  line-height: 1.6;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.95em;
+}
+
+.label::before {
+  content: "";
+  width: 1.2em;
+  height: 2px;
+  background: currentColor;
+}
+
+.content h2 {
+  font-size: max(2rem, 3.08cqw);
+  line-height: 1.18;
+  margin-block: 0.35em 0.53em;
+}
+
+.summary { max-width: 26em; }
+
+.content ul {
+  display: grid;
+  gap: 0.46em;
+  margin-block: 1em 1.15em;
+}
+
+.content li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.content li svg {
+  flex: none;
+  width: 1.08em;
+  height: 1.08em;
+  margin-top: 0.24em;
+  padding: 0.19em;
+}
+
+.content > button {
+  padding: 0.52em 1.9em;
+  min-height: 2.75rem;
+  border-radius: 0.78em;
+  font-weight: 550;
+}
+
+@media (width < 64rem) {
+  .layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 2.5rem 0;
+    gap: 2rem;
+  }
+
+  .artwork {
+    width: min(79%, 26rem);
+    margin-left: min(16%, 5.25rem);
+  }
+
+  .badge {
+    width: max(36%, 6.75rem);
+    left: max(-5%, 3.375rem - 21cqw);
+    font-size: max(3cqw, 0.625rem);
+  }
+
+  .badge svg { width: max(11cqw, 1.75rem); }
+
+  .content {
+    width: min(100%, 30rem);
+    font-size: clamp(0.875rem, 3.8cqw, 1rem);
+  }
+
+  .content h2 { font-size: clamp(1.875rem, 8cqw, 2.25rem); }
+  .summary { max-width: none; }
+  .content li { gap: 0.65em; }
+  .content > button { width: 100%; }
+}

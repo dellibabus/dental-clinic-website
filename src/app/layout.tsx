@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { site } from "@/config/site";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { ScrollMotion } from "@/components/layout/ScrollMotion";
 import "./globals.css";
 
 const geist = localFont({
@@ -17,8 +20,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={geist.variable}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
+      <body id="home" className="font-sans antialiased">
+        <Header />
+        {children}
+        <Footer />
+        <ScrollMotion />
+      </body>
     </html>
   );
 }

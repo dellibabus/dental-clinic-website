@@ -1,9 +1,32 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-enter {
+    from {
+      opacity: 0;
+      translate: 0 clamp(1rem, 4vh, 2.5rem);
+      scale: var(--reveal-scale, 1);
+    }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+
+  .reveal-enter {
+    animation: reveal-enter 720ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  }
+
+  [data-reveal="image"] { --reveal-scale: 0.96; }
+  li.reveal-enter:nth-child(2) { animation-delay: 65ms; }
+  li.reveal-enter:nth-child(3) { animation-delay: 130ms; }
+  li.reveal-enter:nth-child(4) { animation-delay: 195ms; }
+  li.reveal-enter:nth-child(5) { animation-delay: 260ms; }
+}
 
 @theme {
   --color-primary: #2855c7;
   --color-primary-dark: #101f49;
   --color-secondary: #5579d8;
+  --color-appointment: #3d47ca;
   --color-light-blue: #eef2ff;
   --color-surface: #f5f3ff;
   --color-background: #ffffff;
@@ -28,6 +51,15 @@
 }
 
 @layer base {
+  html {
+    --header-height: 4.5rem;
+    scroll-padding-top: var(--header-height);
+  }
+
+  @media (width >= 64rem) {
+    html { --header-height: 5rem; }
+  }
+
   body {
     background: var(--color-background);
     color: var(--color-body);
@@ -68,5 +100,53 @@
 
   .btn-outline {
     @apply bg-background text-primary-dark hover:bg-light-blue;
+  }
+}
+
+@layer components {
+  .nav-link span {
+    position: relative;
+  }
+
+  .nav-link span::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.35rem;
+    height: 2px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+  }
+
+  .nav-link:is([aria-current], :hover, :focus-visible) span::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link span::after { transition: transform 180ms ease-out; }
+  }
+
+  @media (width < 64rem) {
+    .nav-panel {
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - var(--header-height));
+      padding: 0.5rem clamp(1rem, 6vw, 5rem) 1.5rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav-panel[data-open="false"] {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-0.5rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-panel {
+        transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+      }
+    }
   }
 }

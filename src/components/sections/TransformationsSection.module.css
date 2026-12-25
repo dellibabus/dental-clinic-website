@@ -1,0 +1,196 @@
+.container {
+  container-type: inline-size;
+  color: var(--color-text);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 27% 70%;
+  align-items: center;
+  padding: 4.45cqw 0 1.6cqw 0.75cqw;
+}
+
+.intro { font-size: max(0.875rem, 1.17cqw); }
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: max(0.75rem, 0.98cqw);
+  color: var(--color-primary);
+}
+
+.label::before {
+  content: "";
+  background: currentColor;
+  width: 1.25em;
+  height: 2px;
+}
+
+.intro h2 {
+  margin-block: 0.35em;
+  line-height: 1.2;
+  font-size: 2.86cqw;
+}
+
+.summary { max-width: 17.5em; }
+
+.intro button {
+  margin-top: 1.15em;
+  background: transparent;
+  padding: 0.5em 1.75em;
+  min-height: 2.75rem;
+  border-radius: 1em;
+  font-size: max(0.8125rem, 1.1cqw);
+  cursor: pointer;
+}
+
+.intro button:hover { background: var(--color-background); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.1cqw;
+  touch-action: pan-y pinch-zoom;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+  cursor: zoom-in;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 138 / 86;
+  background-image: url("/images/hero/clinic-reference.jpg");
+  background-size: calc(100% * 736 / 138) auto;
+  background-position-y: calc(100% * 769 / (1472 - 86));
+  background-repeat: no-repeat;
+  color: var(--color-background);
+  font-size: max(0.75rem, 5.2cqw);
+  font-weight: 550;
+}
+
+.photo span {
+  display: grid;
+  place-items: center;
+  width: 30%;
+  height: 24%;
+  margin-bottom: 1%;
+  background: color-mix(in srgb, var(--color-text) 28%, transparent);
+  backdrop-filter: blur(5px);
+  text-shadow: 0 1px 3px var(--color-text);
+  border-radius: 0 2rem 2rem 0;
+}
+
+.photo span:last-child { border-radius: 2rem 0 0 2rem; }
+
+.photo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  translate: -50%;
+  background: var(--color-background);
+}
+
+.zoom {
+  position: absolute;
+  top: 31.16cqw;
+  left: 50%;
+  translate: -50% -50%;
+  width: 8.5cqw;
+  height: 8.5cqw;
+  padding: 1.45cqw;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 6cqw;
+  min-height: 22.5cqw;
+  padding-inline: 7cqw 3cqw;
+  font-size: max(0.75rem, 5.1cqw);
+  font-weight: 650;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.caption svg {
+  flex: none;
+  width: 10cqw;
+  color: var(--color-primary);
+}
+
+.dots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.dots button, .layout dialog button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.dots button { width: 1.5rem; }
+
+.dots button::before {
+  content: "";
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+}
+
+.dots button[aria-pressed="true"]::before {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.layout dialog .photo { font-size: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform 180ms ease-out; }
+  .card:is(:hover, :focus-visible) { transform: translateY(-3px); }
+}
+
+@media (width < 64rem) {
+  .layout {
+    grid-template-columns: 100%;
+    padding: 2.5rem 0 1.25rem;
+  }
+
+  .intro { text-align: center; margin-bottom: 1.75rem; }
+  .intro h2 { font-size: clamp(1.875rem, 8cqw, 2.25rem); }
+  .label { justify-content: center; }
+  .summary { margin-inline: auto; max-width: 22rem; text-wrap: balance; }
+  .dots button { width: 2.75rem; }
+}
+
+@media (width < 48rem) {
+  .cards { grid-template-columns: 1fr; width: min(100%, 23rem); margin-inline: auto; }
+  .cards li:not(:first-child) { display: none; }
+}

@@ -5,7 +5,7 @@ Static dental clinic frontend using the Next.js App Router, React, strict TypeSc
 ## Local development
 
 Use Node.js 22 or newer with npm. Run `npm ci` and `npm run dev`, then visit http://localhost:3000.
-The initial route displays only the brand logo. No environment variables or backend are required.
+The initial route displays the responsive header. Section links show a preview notice until their targets exist. No environment variables or backend are required.
 
 ## Checks
 

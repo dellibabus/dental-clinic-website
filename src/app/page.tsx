@@ -1,20 +1,21 @@
-import Image from "next/image";
-import { site } from "@/config/site";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { FeaturesSection } from "@/components/sections/FeaturesSection";
+import { TechnologySection } from "@/components/sections/TechnologySection";
+import { TransformationsSection } from "@/components/sections/TransformationsSection";
+import { MembershipSection } from "@/components/sections/MembershipSection";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { CTASection } from "@/components/sections/CTASection";
 
 export default function Home() {
   return (
-    <main className="grid min-h-dvh place-items-center p-6">
-      <h1 className="w-full max-w-sm">
-        <Image
-          src={site.logo}
-          alt={site.name}
-          width={1536}
-          height={1024}
-          sizes="(max-width: 432px) 90vw, 384px"
-          className="h-auto w-full"
-          preload
-        />
-      </h1>
+    <main id="main" tabIndex={-1}>
+      <HeroSection />
+      <FeaturesSection />
+      <TechnologySection />
+      <TransformationsSection />
+      <MembershipSection />
+      <FAQSection />
+      <CTASection />
     </main>
   );
 }
