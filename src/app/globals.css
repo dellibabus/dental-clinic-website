@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2855c7;
+  --color-primary-dark: #101f49;
+  --color-secondary: #5579d8;
+  --color-light-blue: #eef2ff;
+  --color-surface: #f5f3ff;
+  --color-background: #ffffff;
+  --color-body: #4b5563;
+  --color-muted: #7c879b;
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 6px 24px rgb(16 31 73 / 8%);
+  --container-site: 75rem;
+  --spacing-section: clamp(2.5rem, 5vw, 5rem);
+  --breakpoint-xs: 23.4375rem;
+  --breakpoint-wide: 90rem;
+  --text-display: clamp(2.25rem, 5vw, 4.5rem);
+  --text-display--line-height: 1.08;
+  --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+  --text-heading--line-height: 1.2;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), Arial, sans-serif;
+  --color-text: var(--color-primary-dark);
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-body);
+    line-height: 1.6;
+  }
+
+  :is(h1, h2, h3, h4) {
+    color: var(--color-text);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility site-container {
+  width: min(var(--container-site), 100% - 2 * clamp(1rem, 6vw, 5rem));
+  margin-inline: auto;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control
+      border border-primary px-6 py-3 font-semibold motion-safe:transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark;
+  }
+
+  .btn-outline {
+    @apply bg-background text-primary-dark hover:bg-light-blue;
+  }
+}
